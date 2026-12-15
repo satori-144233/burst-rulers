@@ -2,20 +2,13 @@
 
 The authoritative build is a direct invocation of **Lean 4.8.0**. No mathlib or other package is required. Run the commands from this directory. Use the public [Lean 4.8.0 release](https://github.com/leanprover/lean4/releases/tag/v4.8.0) or a standard elan installation with the pinned toolchain. The project is not a distribution of the compiler.
 
-```sh
-mkdir -p .tools
-lean --version
-lean -o .tools/Stability.olean Stability.lean
-lean -o .tools/Excess.olean Excess.lean
-lean -o .tools/Burst.olean Burst.lean
-LEAN_PATH="$PWD/.tools" lean -o .tools/Witness.olean Witness.lean
-```
+With PowerShell 7 and Lean 4.8.0 run `pwsh -NoProfile -File ./verify.ps1 -Lean "$(elan which lean)"` from this directory. With a standalone installation use the absolute compiler path instead. The script compiles in a fresh temporary directory and writes [verification.log](verification.log). Expect 15 modules and 55 axiom reports. Only propext, Classical.choice and Quot.sound are allowed. The file hashes cover the exact source bytes.
 
-PowerShell users can run `./verify.ps1` when lean is on PATH. The script records SHA-256 digests and audits theorem dependencies.
+Start at [Burst.burst_stability](Sorted.lean). [Proof map](Stability.md) explains the assumptions and scope.
 
 ## What the definitions mean
 
-A set of marks is a predicate on natural numbers. Ruler requires both endpoints and excludes positions greater than L. Robust quantifies over every half-open interval [a,b) with 1 ≤ a ≤ b ≤ L. Fits means there is no strictly increasing sequence of k+1 marked positions inside it. Thus [a,b) can span any number of unmarked coordinates. Every such interval erases a consecutive run, and any nonempty consecutive run in the sorted marks is realized by taking a to be the first removed position and b one past the last. The empty run uses a=b. This interval definition is used directly. The bridge to an alternative list-based model is an explanatory argument, not a separate Lean theorem.
+A set of marks is a predicate on natural numbers. Ruler requires both endpoints and excludes positions greater than L. Robust quantifies over every half-open interval [a,b) with 1 ≤ a ≤ b ≤ L. Fits means there is no strictly increasing sequence of k+1 marked positions inside it. Thus [a,b) can span any number of unmarked coordinates. Every such interval erases a consecutive run, and any nonempty consecutive run in the sorted marks is realized by taking a to be the first removed position and b one past the last. The empty run uses a=b. This interval definition is used directly. Burst.sorted_iff in Rank.lean proves equivalence to half-open intervals of mark ranks.
 
 ## Coverage
 
@@ -35,10 +28,7 @@ This standalone module has no imports from Burst. It verifies fragments of the e
 * Assuming this tail inequality and H = floor(h/2), testII proves the required lower bound for index 2t+2+q−1, q ≥ 1. testIII_empty proves emptiness of the relevant interval when j+r=2t+1.
 * small_prefix assumes Test III (SplitTest), positive s, 3m+1<h, and that the offsets up to ranks x and y on each side are at most m. It uses 2m+1 as the missing sum and concludes x+y+2 ≤ s. sq_lower derives 8m+16 ≤ (s+2)² assuming that conclusion and the charging inequality 2m ≤ xy+2(x+y).
 
-No Lean theorem here identifies the local tests with Robust, establishes the full layout-to-offset correspondence, proves the charging inequality, or concludes the full order theorem. The square inequalities are purely integral.
+No theorem in Excess.lean identifies the local tests with Robust, establishes the full layout-to-offset correspondence, proves the charging inequality, or concludes the full order theorem. The square inequalities are purely integral.
 
 
 
-## Stability supplement
-
-[Stability.lean](Stability.lean) derives onset and finite-difference statements from abstract count assumptions. See [scope](Stability.md). It does not prove the geometric expansion.

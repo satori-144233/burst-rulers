@@ -1,5 +1,15 @@
 Lean (version 4.8.0, x86_64-w64-windows-gnu, commit df668f00e6c0, Release)
-Stability.lean SHA256 8C3F507766CD71ECD42261676041E2A650E0CAA517A3EDE04E17A73EA3E6A84B
+Burst.lean SHA256 AE5BEC1F47B2D6E0206104180ECB39CBF6ACC606D401331CC749BDF6946C6452
+'Burst.mono' does not depend on any axioms
+'Burst.feasibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Burst.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Burst.full_of_threshold' depends on axioms: [Classical.choice, propext, Quot.sound]
+'Burst.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Burst.hole_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Burst.critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Burst.central' depends on axioms: [Classical.choice, propext, Quot.sound]
+'Burst.cardinal_lower' depends on axioms: [Classical.choice, propext, Quot.sound]
+Stability.lean SHA256 FD663FDBD0CCC416A04EA243396D5BF7980DDE6FE47C96DBF41E49055E5D9543
 'Stabilization.binom_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Stabilization.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Stabilization.leading_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -11,7 +21,45 @@ Stability.lean SHA256 8C3F507766CD71ECD42261676041E2A650E0CAA517A3EDE04E17A73EA3
 'Stabilization.support_bound' depends on axioms: [Classical.choice, propext, Quot.sound]
 'Stabilization.accelerated' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Stabilization.active_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-lean exit 0
+Window.lean SHA256 4CBDBCAB0929C800B04F43113DE4EA05B7CF8555AB566E4ADC3411499F6CD6AE
+'Burst.robust_iff_window' depends on axioms: [Classical.choice, propext, Quot.sound]
+Rank.lean SHA256 EAFE7CEF4E3C5429F5B9F25FBA31DF6B14AAE675DD43718ED0883697442F30AC
+'Burst.sorted_iff' depends on axioms: [Classical.choice, propext, Quot.sound]
+Lower.lean SHA256 D92C6D0D47B861AF88C9689AF28900694FA8B219CF7FC0D68E54350E9293A724
+'Burst.hole_bound' depends on axioms: [Classical.choice, propext, Quot.sound]
+'Burst.mirror_robust' depends on axioms: [Classical.choice, propext, Quot.sound]
+Counting.lean SHA256 8C0F214E783DB9A329CDB92A771BBEE791702B2D5E80AD72474AEBEBEC027001
+'BurstCounting.singleton' depends on axioms: [Classical.choice, propext, Quot.sound]
+'BurstCounting.fiber' depends on axioms: [Classical.choice, propext, Quot.sound]
+'BurstCounting.expansion' depends on axioms: [Classical.choice, propext, Quot.sound]
+'BurstCounting.counts_pos' depends on axioms: [Classical.choice, propext, Quot.sound]
+'BurstCounting.coeff_pos' depends on axioms: [Classical.choice, propext, Quot.sound]
+Layout.lean SHA256 C1E13805E0FE786AD1520BE7D3A24DC2F4630AFCE50E75A539C9D5D8F4EA81ED
+'Burst.layout_total' depends on axioms: [Classical.choice, propext, Quot.sound]
+'Burst.assemble_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Burst.assemble_inverse' depends on axioms: [Quot.sound, propext, Classical.choice]
+Local.lean SHA256 B2E080F4C427EF969C311CDAB01BDFFA007F5B98EA1D5B6C5ECEF8072DF37200
+Suff.lean SHA256 0BB6628AABD7595650094213F66CB073E5C6D05BD596D2ACC3EF93F09CF840D7
+'Burst.sufficient' depends on axioms: [Classical.choice, propext, Quot.sound]
+Support.lean SHA256 2DA361703E0603F93457A7E0C1E947EF44B02A414DF1AEC61D544F6ABCAF722D
+'Burst.witness' depends on axioms: [Classical.choice, propext, Quot.sound]
+Bridge.lean SHA256 1461B73F2B35F75EA1B9ABE207E56C87D8E12B20102FF5387F032C650F5D1607
+'Burst.bridge' depends on axioms: [Classical.choice, propext, Quot.sound]
+Main.lean SHA256 3A78C381D68064D8F37BC544421D78F8836E6FA3B557040B5A21691B122E9A30
+'Burst.rulerExpansion' depends on axioms: [Classical.choice, propext, Quot.sound]
+'Burst.ruler_positive' depends on axioms: [Classical.choice, propext, Quot.sound]
+'Burst.ruler_full' depends on axioms: [Classical.choice, propext, Quot.sound]
+'Burst.opt_iff_min' depends on axioms: [Classical.choice, propext, Quot.sound]
+'Burst.geometric_onset' depends on axioms: [Classical.choice, propext, Quot.sound]
+'Burst.geometric_sequence' depends on axioms: [Classical.choice, propext, Quot.sound]
+'Burst.row_capped' depends on axioms: [Classical.choice, propext, Quot.sound]
+'Burst.geometric_capped' depends on axioms: [Classical.choice, propext, Quot.sound]
+Sorted.lean SHA256 935E849A810AF57462C6E711EC8637976E2E259C70F69A7BEE7BB5CA0588B0AB
+'Burst.burst_stability' depends on axioms: [Classical.choice, propext, Quot.sound]
+Witness.lean SHA256 F790B698B09EF55E27A808DB4E831506C9AC02CA14BF4ED813CEF7653B8CD3A9
+'Burst.valid22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Burst.size22' does not depend on any axioms
+'Burst.witness22' depends on axioms: [propext, Classical.choice, Quot.sound]
 Excess.lean SHA256 03D73AD4914B3A9879B9D6326FB4E320973CDDF46D3B45909653C0A6087050B2
 'Excess.bracket' depends on axioms: [Classical.choice, propext, Quot.sound]
 'Excess.testI' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -21,20 +69,4 @@ Excess.lean SHA256 03D73AD4914B3A9879B9D6326FB4E320973CDDF46D3B45909653C0A608705
 'Excess.small_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Excess.bound_of_count' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Excess.sq_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
-lean exit 0
-Burst.lean SHA256 4DB9E8F946F560D049CB5E435FA8F86004FFF800074598D7DF15B5E5E794571B
-'Burst.mono' does not depend on any axioms
-'Burst.feasibility' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Burst.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Burst.full_of_threshold' depends on axioms: [Classical.choice, propext, Quot.sound]
-'Burst.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Burst.hole_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Burst.critical' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Burst.central' depends on axioms: [Classical.choice, propext, Quot.sound]
-'Burst.cardinal_lower' depends on axioms: [Classical.choice, propext, Quot.sound]
-lean exit 0
-Witness.lean SHA256 F790B698B09EF55E27A808DB4E831506C9AC02CA14BF4ED813CEF7653B8CD3A9
-'Burst.valid22' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Burst.size22' does not depend on any axioms
-'Burst.witness22' depends on axioms: [propext, Classical.choice, Quot.sound]
-lean exit 0
+PASS 15 modules, 55 axiom reports

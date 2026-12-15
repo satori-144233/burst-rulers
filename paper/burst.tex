@@ -13,7 +13,7 @@
 \title{Sparse rulers after consecutive interior deletions\\[4pt]
 \large A finite boundary test and polynomial counts near the feasibility threshold}
 \author{Project BURST \quad$\cdot$\quad Research draft for review}
-\date{14 December 2026}
+\date{15 December 2026 \quad (v0.2.0)}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -27,7 +27,8 @@ the minimum is $3k+1+\Theta(\sqrt h)$. A boundary test
 computes the coefficients and, combined with finite searches, yields
 minimum sizes for $0\le h\le16$ for every positive $k$. We also give
 a reflected grid construction of size at most $5k+4\sqrt L+8$.
-Only selected elementary results have been checked in Lean.
+Lean verifies the counting formula and the exact onset of stability
+within the range $k\ge h\ge1$.
 \end{abstract}
 
 \section{Model and motivation}
@@ -104,3 +105,4 @@ $(k-1)^2$ on a disjoint range.
 \input{grid}
 \input{results}
 \end{document}
+

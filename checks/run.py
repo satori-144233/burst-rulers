@@ -8,7 +8,7 @@ def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def run(name,work):
     subprocess.run([sys.executable,'-B',name],cwd=work,check=True)
 log=(base/'lean/verification.log').read_text(encoding='utf-8-sig')
-assert log.count('lean exit 0')==4 and 'sorryAx' not in log
+assert 'PASS 15 modules, 55 axiom reports' in log and log.count(' SHA256 ')==15 and len(list((base/'lean').glob('*.lean')))==15 and 'sorryAx' not in log
 for f in (base/'lean').glob('*.lean'):
     assert f.name+' SHA256 '+digest(f).upper() in log
     assert not re.search(r'\b(?:sorry|admit|axiom)\b',f.read_text(encoding='utf8'))

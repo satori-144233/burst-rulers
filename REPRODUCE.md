@@ -16,4 +16,4 @@ The quick run checks byte hashes against the stored Lean log and all 357 run sum
 
 **Paper.** Inside paper/ use tectonic burst.tex or run pdflatex -no-shell-escape -halt-on-error burst.tex three times. References are embedded. Compare content rather than PDF bytes because engine metadata and fonts can differ.
 
-**Automation.** [.github/workflows/checks.yml](.github/workflows/checks.yml) specifies replay, formal compilation and paper builds on pushes and pull requests. Full Windows searches run on tag pushes or manual dispatch. The GitHub-hosted workflow has not run in this private preparation. No green remote badge is claimed.
+**Automation.** [.github/workflows/checks.yml](.github/workflows/checks.yml) specifies replay, formal compilation and paper builds on pushes and pull requests. Full Windows searches run on tag pushes or manual dispatch. Check the release notes for the workflow run linked to this version.

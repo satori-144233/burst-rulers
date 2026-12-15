@@ -1,8 +1,8 @@
 # BURST · Sparse rulers under consecutive deletions
 
-**v0.1.0 · Research preview**　[Paper](paper/burst.pdf) · [Interactive explorer](web/index.html) · [Claim index](CLAIMS.md) · [Reproduce](REPRODUCE.md) · [中文](README.zh-CN.md)
+**v0.2.0 · Research preview**　[Paper](paper/burst.pdf) · [Interactive explorer](web/index.html) · [Claim index](CLAIMS.md) · [Reproduce](REPRODUCE.md) · [中文](README.zh-CN.md)
 
-> AI-generated mathematical research draft. No independent human mathematical review has been completed. Lean checks selected statements. The central boundary criterion and asymptotic arguments remain open to scrutiny. No claim of priority is made.
+> AI-generated mathematical research draft. No independent human mathematical review has been completed. Lean checks fixed-h counting and stabilization from the deletion model. The square-root asymptotics remain partially formalized. No claim of priority is made.
 
 ## What if the next two marks disappear?
 
@@ -21,9 +21,9 @@ Write L for the length, k for the maximum number of consecutive interior marks l
 | Claim | Evidence |
 |---|---|
 | Feasibility exactly when L ≥ 3k | [Lean-checked](lean/Burst.lean) |
-| At fixed h = L − 3k ≥ 1, M − 3k stabilizes for k ≥ 2h − 1 and the number of optimal layouts becomes polynomial in k | [Mathematical argument](paper/local.tex) and finite checks |
+| At fixed h = L − 3k ≥ 1, M − 3k stabilizes for k ≥ max(h, h + ⌊h/2⌋ − 1) and the number of optimal layouts becomes polynomial in k | [Formal theorem](lean/Sorted.lean) and [proof guide](lean/Stability.md) |
 | For 2 ≤ h ≤ k, M = 3k + 1 + Θ(√h) | [Argument](paper/excess.tex) and [partial formalization](lean/Excess.lean) |
-| Exact minima at h = 0 through 16, all k | [Boundary counts](theory/stable.csv) plus [finite searches](data/optima.csv), conditional on the boundary argument |
+| Exact minima at h = 0 through 16, all k | [Boundary counts](theory/stable.csv) plus [finite searches](data/optima.csv), with computational tables outside Lean |
 
 ## Start with the evidence
 
@@ -43,4 +43,4 @@ Counterexamples, corrections, prior references and independent reproductions are
 
 **Citation and rights.** Refer to the manuscript title, revision and exact commit. The project label identifies the research archive. Individual authorship and licensing have not been assigned. This preview grants no additional reuse license.
 
-**Formal follow-up.** [Stability supplement](lean/Stability.md) gives a sharper onset under explicit hypotheses. Its assumptions remain part of the open proof audit.
+**Verification.** [Start here](lean/README.md) for a clean build and the exact proof scope.

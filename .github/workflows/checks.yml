@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           persist-credentials: false
-      - name: Compile and audit the formal subset
+      - name: Compile and audit all 15 Lean modules
         shell: bash
         working-directory: lean
         run: |
@@ -30,14 +30,7 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y elan
           elan toolchain install leanprover/lean4:v4.8.0
-          mkdir -p .tools
-          lean --version
-          export LEAN_PATH="$PWD/.tools"
-          for src in Stability Excess Burst Witness; do
-            lean -o ".tools/$src.olean" "$src.lean" | tee "$RUNNER_TEMP/$src.log"
-            grep -q 'axiom' "$RUNNER_TEMP/$src.log"
-            if grep -Eq 'sorryAx|warning:|error:' "$RUNNER_TEMP/$src.log"; then exit 1; fi
-          done
+          pwsh -NoProfile -File ./verify.ps1 -Lean "$(elan which lean)"
   paper:
     runs-on: ubuntu-24.04
     timeout-minutes: 20

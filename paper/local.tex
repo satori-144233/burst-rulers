@@ -103,3 +103,36 @@ once toward $C_{h,s,d}$. Any $d$ free holes work. For $k\ge2h-1$
 every term with a positive coefficient contributes, so feasibility at
 each size stabilizes. The full ruler supplies at least one size.
 \end{proof}
+
+\begin{corollary}\label{onset}
+Fix $h\ge1$. Put $\epsilon=h\bmod 2$ and
+$D_s=\min\{h-s,\max(0,s-\epsilon)\}$. In Theorem~\ref{stable}
+all coefficients with $d>D_s$ vanish.
+Let $(S,J)$ be the lexicographically first pair with
+$C_{h,S,J}>0$. For $k\ge h$,
+\[
+ M(3k+h,k)=3k+1+S
+ \quad\Longleftrightarrow\quad
+ k\ge\max\{h,h+J-1\}.
+\]
+Thus for $k\ge\max\{h,h+\lfloor h/2\rfloor-1\}$ the excess is
+constant and the count of minimum layouts agrees with a polynomial
+of degree at most $D_S$.
+\end{corollary}
+\begin{proof}
+Take a passing pair with $x=|A|$, $y=|B|$ and $x+y+d+s=h$.
+When $2s\ge h$, we have $d\le h-s\le s-\epsilon$ by parity.
+Suppose $2s<h$. Test II at $q=1$ gives $2a_s,2b_s\ge h$,
+excluding $s=0$. For $d>0$ we have $s+x\le h-1$, so the first
+$s+x$ recorded positions on the left contain at least $s$ marks.
+Hence $a_s\le s+x$, and similarly $b_s\le s+y$. Adding gives
+$h+\epsilon\le a_s+b_s\le 2s+x+y=h+s-d$. This proves the bound,
+which holds trivially for $d=0$. In particular $D_s\le\lfloor h/2\rfloor$.
+
+The full ruler ensures a positive coefficient exists. No smaller
+excess than $S$ can occur, by the size lower bound and
+Theorem~\ref{stable}. Nonnegativity makes the row at $S$ positive
+exactly when $k-h+1\ge J$. The polynomial claim follows by
+truncating the binomial sum at $D_S$.
+\end{proof}
+

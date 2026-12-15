@@ -79,7 +79,7 @@ on 42933 exhaustively generated and 25000 seeded random forced-end
 inputs. Finite comparisons cannot establish the general theorem.
 
 \section{Limits and further questions}
-How early does stabilization begin? The first sixteen positive offsets
+Can stability extend below $k=h$ in general? The first sixteen positive offsets
 are constant in minimum excess even below the profile range.
 The argument does not extend this observation to all offsets.
 The leading constants in the global size bounds remain open here.
@@ -87,9 +87,14 @@ Only the rank model with both endpoints protected is considered.
 We make no claim of resolving an ordinary difference-basis conjecture.
 
 \paragraph{Verification and provenance.}
-The Lean 4.8.0 companion checks monotonicity, feasibility, forced ends
-the size bound $N\ge3k+1$ for a strictly ordered representation, the full-ruler conclusion through $3k+2$, and a size-13 witness at $L=22,k=2$. The boundary theorem, the excess bounds
-and reflected grid argument are mathematical proofs for review.
+The Lean 4.8.0 companion connects consecutive deletions in sorted order
+to coordinate intervals. It verifies feasibility, forced ends, the lower
+bound $3k+1$, and the full-ruler conclusion through $3k+2$.
+The proof of \texttt{Burst.burst\_stability} uses a coordinate version of
+the boundary tests and derives the count and onset directly from the
+deletion model. It does not certify the implementation of the rank tests.
+The degree bound is expressed by vanishing finite differences.
+The square-root bounds and reflected grid argument still require review.
 The exact table relies on reproducible computation, without a
 proof-assistant certificate of exhaustive search.
 
@@ -97,10 +102,12 @@ proof-assistant certificate of exhaustive search.
 OpenAI Codex agents proposed the problem variant, derived arguments,
 searched literature, wrote and tested code, checked one another's work,
 and drafted this manuscript under human authorization. No independent
-human mathematical review or authorship is asserted. This is an
-unpublished draft. The literature comparison is provisional.
+human mathematical review or authorship is asserted. This is a
+research pre-release. The literature comparison is provisional.
 
+\small
 \begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
 \bibitem{Moffet1968} A. T. Moffet.
 Minimum-redundancy linear arrays. IEEE Trans. Antennas Propag.
 16 (1968), 172--175. \href{https://doi.org/10.1109/TAP.1968.1139138}{DOI}.
@@ -124,3 +131,5 @@ redundant sparse arrays under dual sensor failures.
 ruler robust to a single interior deletion.
 \href{https://aixiv.online/pdf/2612.04426}{aiXiv:2612.04426} (2026).
 \end{thebibliography}
+
+
