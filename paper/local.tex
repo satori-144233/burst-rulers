@@ -1,0 +1,105 @@
+\section{A finite test at fixed excess length}
+Write $L=3k+h$. This section proves the following statement about
+\emph{ordered} layouts (reflections are counted separately unless equal).
+
+\begin{theorem}\label{stable}
+Fix $h\ge1$ and $0\le s\le h$. For every $k\ge h$, the number of robust
+rulers of size $3k+1+s$ is
+\[
+  \sum_{d=0}^{h-s} C_{h,s,d}\binom{k-h+1}{d},
+\]
+where the nonnegative integer coefficients are computable from two
+binary strings of length $h-1$, independently of $k$.
+Consequently $M(3k+h,k)-3k-1$ is constant for $k\ge2h-1$, and
+the number of minimum layouts is then a polynomial in $k$.
+\end{theorem}
+
+Here and below, a binomial coefficient vanishes if the lower argument
+exceeds the nonnegative upper one. Put $z=h-s$, the number of missing
+marks, called holes. By the forced ends lemma they lie in
+$[k+1,2k+h-1]$. Record the two sets
+\[
+ A=\{t\in[1,h-1]: k+t\text{ is absent}\},\quad
+ B=\{t\in[1,h-1]: L-k-t\text{ is absent}\}.
+\]
+Intervals in this paper are integral. Write $a_0=b_0=0$ and let $a_j$
+and $b_j$ for $j>0$ be the increasing positive offsets of present marks
+from the two ends of the middle interval (thus $k+a_j$ and $L-k-b_j$).
+For tests involving a lower bound at most $h$, values beyond $h-1$
+can be replaced by $h$. The central test below needs only indices
+$j\le s-1$, where $a_j,b_j\le j+z\le h-1$ for positive $j$.
+
+\paragraph{Test I (outer holes).}
+For $1\le v<h$ the length of the consecutive string of holes in $B$
+ending at $v$ must be at most $v-|A\cap[1,v]|$. Use zero for the
+length if $v\notin B$. Test the exchanged pair too.
+
+\paragraph{Test II (near the ends of the central range).}
+For every $1\le q\le h-2s$ require
+\[
+  2b_{s+q-1}\ge h+q-1
+\]
+and likewise for $a$. An empty range imposes no condition.
+
+\paragraph{Test III (central splits).}
+For $0\le j\le s-1$, put $r=s-1-j$ and $m=\max(a_j,b_r)$.
+Require
+\[
+ [m+1,h-m-1]\subseteq
+ \{a_u+b_v:0\le u\le j,\ 0\le v\le r\}.
+\]
+The interval is empty when the lower bound exceeds the upper bound.
+
+\begin{proof}[Proof of Theorem~\ref{stable}]
+Delete exactly $k$ consecutive interior marks. This suffices by
+extension of shorter runs. Let $i$ be the number of surviving marks
+strictly to the left of the deletion after excluding 0. The two
+surviving lists have sizes $i+1$ and $2k+s-i$.
+
+\emph{Outer splits.} Suppose $0\le i<k$. The left list is $[0,i]$.
+The right list starts at $p=k+u$ where $u$ is the $(i+1)$st present
+positive offset from $k$, counting the offset of $L-k$ if necessary.
+It contains $[L-k,L]$ since at most $2k$ marks have been passed,
+including 0. Its internal differences fill $[0,L-p]$: subtract each
+right mark from the final interval, using the nonnegative part only.
+Successive marks differ by at most $z+1\le k+1$, so these intervals
+leave no gap. This range includes all left differences.
+
+For a larger distance $D$ one needs a right mark in $[D,D+i]$.
+If $p-i>L-p+1$, a gap is unavoidable. Write $q=k-i$.
+The first right mark is $p=L-k-b_{s+q-1}$ by counting from the right.
+Thus the no-gap inequality is precisely
+$2b_{s+q-1}\ge h+q-1$. It holds automatically for $q>h-2s$
+because $b_t\ge t$. This proves the necessity of Test II.
+
+Assume this inequality. If $D\le p$, the interval now contains $p$.
+For $D>p$, failure requires $D+i<L-k$, since all positions from
+$L-k$ to $L$ survive. Put $v=L-k-D$. The positions corresponding to
+$[v-i,v]$ on the right must all be holes. Also $D>L-p$ gives $v<u$.
+Hence at least $v-i$ holes occur among the first $v$ positive offsets
+on the left. These are disjoint from the $i+1$ right holes since
+$k+v<p<D$. Thus $v+1\le z$ and Test I fails.
+
+Conversely if Test I fails, take $i=v-|A\cap[1,v]|<k$.
+Then $u>v$ and $D=L-k-v>L-p$. The interval $[D,D+i]$
+consists of holes, so this split misses $D$. Reflection handles
+splits with fewer than $k+1$ marks on the right.
+
+\emph{Central splits.} The remaining cases have $i=k+j$,
+$0\le j\le s-1$. The left list ends at $k+a_j$ and the right list
+starts at $L-k-b_r$. Each has a dense end of $k+1$ marks, so the
+internal differences together fill exactly $[0,k+m]$. A cross
+difference has form $k+h-t$ with $t$ the sum of one offset per side.
+Each side offers offsets $[-k,0]$ and its retained positive offsets.
+Thus all $t$ in $[-2k,m]$ occur, using the maximum offset with
+$[-k,0]$ and $m\le k$. Above $m$ both summands must be positive.
+This gives precisely Test III, since distances above $k+m$ require
+$t\le h-m-1$.
+
+The tests are necessary and sufficient and use only $A,B$. The two
+recorded regions are disjoint for $k\ge h$, leaving $k-h+1$ free
+positions. Count each passing ordered pair with at most $z$ recorded holes with $|A|+|B|=z-d$
+once toward $C_{h,s,d}$. Any $d$ free holes work. For $k\ge2h-1$
+every term with a positive coefficient contributes, so feasibility at
+each size stabilizes. The full ruler supplies at least one size.
+\end{proof}

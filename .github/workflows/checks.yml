@@ -1,0 +1,66 @@
+name: Research checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - run: python3 checks/run.py --full
+      - run: node web/test.cjs
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Compile and audit the formal subset
+        shell: bash
+        working-directory: lean
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+          elan toolchain install leanprover/lean4:v4.8.0
+          mkdir -p .tools
+          lean --version
+          export LEAN_PATH="$PWD/.tools"
+          for src in Stability Excess Burst Witness; do
+            lean -o ".tools/$src.olean" "$src.lean" | tee "$RUNNER_TEMP/$src.log"
+            grep -q 'axiom' "$RUNNER_TEMP/$src.log"
+            if grep -Eq 'sorryAx|warning:|error:' "$RUNNER_TEMP/$src.log"; then exit 1; fi
+          done
+  paper:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - working-directory: paper
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends texlive-latex-recommended
+          for pass in 1 2 3; do pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error burst.tex; done
+          if grep -Ei 'undefined (references|citations)|multiply defined' burst.log; then exit 1; fi
+  enumerate:
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/')
+    runs-on: windows-2025
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - shell: pwsh
+        run: |
+          Push-Location
+          try { ./solvers/rebuild.ps1 } finally { Pop-Location }
+          git diff --exit-code HEAD -- certificates data/*.csv

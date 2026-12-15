@@ -1,0 +1,126 @@
+\section{Exact computations}
+\begin{corollary}[Computer-assisted]\label{finite}
+For every positive $k$, the minimum size at $L=3k+h$ is $3k+1+s$,
+where $s=0$ for $h=0$ and $s$ for $1\le h\le16$ is given below.
+For $k\ge h$ the last column gives the coefficients of the minimum
+count in the basis $\binom{k-h+1}{d}$, starting at $d=0$.
+\end{corollary}
+\begin{center}
+\begin{tabular}{rrl}
+\toprule
+$h$&$s$&Coefficients in increasing degree\\
+\midrule
+1&1&1\\
+2&2&1\\
+3&2&4, 1\\
+4&3&6, 1\\
+5&3&12, 2\\
+6&3&12, 2\\
+7&4&96, 21, 2\\
+8&4&76, 14, 1\\
+9&4&88, 20, 2\\
+10&5&1132, 256, 34, 2\\
+11&5&676, 122, 10\\
+12&5&154, 26, 2\\
+13&6&15166, 3470, 534, 49, 2\\
+14&6&9741, 1944, 241, 14\\
+15&6&2520, 430, 44, 2\\
+16&6&3196, 608, 72, 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{proof}
+For $k\ge h$ use Theorem~\ref{stable}. For each $h$ scan $s$ from
+zero upward. For each $s$ generate pairs of subsets of $[1,h-1]$
+with total size at most $h-s$. Filter first by Test II separately
+on each side, then by I and III. Accumulate by unused hole budget.
+A separate prefix search (\texttt{prefix.py}) assigns the two bits at each offset together and checks these coefficients again.
+The first nonzero vector in every row has positive constant term,
+so these minima hold already at $k=h$ and thereafter.
+The script \texttt{profiles.py} enumerates unequal subset sizes in
+one order with weight two. It counts equal sizes in both orders
+and skips a central test immediately if the largest possible sum
+cannot cover the top required value.
+
+The remaining $120$ pairs $1\le k<h\le16$ are finite. The files
+\texttt{optima.csv} and \texttt{audit.csv} record the search and
+cross-check described below. The case $h=0$ follows directly from
+the threshold theorem.
+\end{proof}
+
+\paragraph{A calculation by hand.}
+For $h=3$, $k\ge3$, $s=0$ fails Test II at $q=1$ and $s=1$ fails
+Test III at $j=0$. At $s=2$ a single hole is available. Test I
+passes because the opposite side has no hole whenever a run occurs.
+Test II is empty, and at either central split $m\ge1$, so the required
+interval is empty. Thus every one of the $k+2$ possible holes works.
+
+\paragraph{Finite enumeration.}
+The search fixes both forced ends, then determines pairs of positions
+from the outside in. When testing distance $L-j$, only the two outer
+segments of length $j+1$ can contribute. At fixed size the ranks of
+their marks are already determined. For each representation intersect
+the set of still possible bad burst starts with the union of starts
+covering its two endpoints. A nonempty final intersection rules out
+the branch. A second pruning bound compares the outstanding multiplicity
+deficit (two per distance below $L$, one for $L$) with the number of
+mark pairs still to be placed. Reflection removes equivalent branches,
+with multiplicity restored for the counts.
+
+A second search checks actual survivor differences by bit shifts at
+the reported optimum and one mark below. Monotonicity excludes all
+smaller sizes. The two paths share the forced-end reduction.
+At $k=2,L=50$ the recorded optimum is 19 with 182 layouts. One is
+\[
+ \{0,1,2,3,4,5,12,15,18,21,25,28,37,42,43,44,48,49,50\}.
+\]
+An additional test compares the boundary predicate with deletion
+on 42933 exhaustively generated and 25000 seeded random forced-end
+inputs. Finite comparisons cannot establish the general theorem.
+
+\section{Limits and further questions}
+How early does stabilization begin? The first sixteen positive offsets
+are constant in minimum excess even below the profile range.
+The argument does not extend this observation to all offsets.
+The leading constants in the global size bounds remain open here.
+Only the rank model with both endpoints protected is considered.
+We make no claim of resolving an ordinary difference-basis conjecture.
+
+\paragraph{Verification and provenance.}
+The Lean 4.8.0 companion checks monotonicity, feasibility, forced ends
+the size bound $N\ge3k+1$ for a strictly ordered representation, the full-ruler conclusion through $3k+2$, and a size-13 witness at $L=22,k=2$. The boundary theorem, the excess bounds
+and reflected grid argument are mathematical proofs for review.
+The exact table relies on reproducible computation, without a
+proof-assistant certificate of exhaustive search.
+
+\paragraph{AI contribution and status.}
+OpenAI Codex agents proposed the problem variant, derived arguments,
+searched literature, wrote and tested code, checked one another's work,
+and drafted this manuscript under human authorization. No independent
+human mathematical review or authorship is asserted. This is an
+unpublished draft. The literature comparison is provisional.
+
+\begin{thebibliography}{9}
+\bibitem{Moffet1968} A. T. Moffet.
+Minimum-redundancy linear arrays. IEEE Trans. Antennas Propag.
+16 (1968), 172--175. \href{https://doi.org/10.1109/TAP.1968.1139138}{DOI}.
+\bibitem{OEIS} OEIS Foundation. \href{https://oeis.org/A046693}{A046693},
+Minimal marks for a sparse ruler of length $n$.
+\bibitem{Liu2018} C.-L. Liu and P. P. Vaidyanathan.
+Optimizing minimum redundancy arrays for robustness.
+Asilomar (2018), 79--83. \href{https://doi.org/10.1109/ACSSC.2018.8645482}{DOI}.
+\bibitem{Liu2019a} C.-L. Liu and P. P. Vaidyanathan.
+Robustness of difference coarrays of sparse arrays to sensor failures,
+Part I. IEEE Trans. Signal Process. 67 (2019), 3213--3226.
+\href{https://doi.org/10.1109/TSP.2019.2912882}{DOI}.
+\bibitem{Liu2020} C.-L. Liu. A general framework for the robustness of
+structured difference coarrays to element failures. IEEE SAM (2020).
+\href{https://doi.org/10.1109/SAM48682.2020.9104370}{DOI}.
+\bibitem{PatwariDual2025} A. Patwari, B. Bhattacharyya and L. Nagarajan.
+A systematic framework to identify hidden vulnerabilities in three-fold
+redundant sparse arrays under dual sensor failures.
+\href{https://arxiv.org/abs/2509.07442}{arXiv:2509.07442} (2025).
+\bibitem{Kubo2026} K. Kubo. The maximum length of a 21-mark sparse
+ruler robust to a single interior deletion.
+\href{https://aixiv.online/pdf/2612.04426}{aiXiv:2612.04426} (2026).
+\end{thebibliography}

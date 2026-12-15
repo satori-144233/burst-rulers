@@ -1,0 +1,46 @@
+\section{The order of the excess}
+The uniform order of the total size hides what happens near the
+threshold. The local test also controls the number of marks beyond
+the baseline $3k+1$ when $h$ itself grows.
+
+\begin{theorem}\label{root}
+For $2\le h\le k$, write $s=M(3k+h,k)-3k-1$.
+With $m=\lfloor(h-2)/3\rfloor$ and $H=\lfloor h/2\rfloor$,
+\[
+ \sqrt{8m+16}-2\ \le\ s\ \le\ 1+\sqrt{8H-7}.
+\]
+In particular the excess has order $\sqrt h$ with absolute constants.
+\end{theorem}
+\begin{proof}
+Test II with $q=1$ rules out $s=0$. Among offsets $1,\ldots,m$
+let $a,b$ be the numbers of marks on the two sides. If $a+b\ge s-1$,
+choose $j\le a$, $r\le b$ with $j+r=s-1$. Then $a_j,b_r\le m$.
+Since $3m<h-1$, the largest required sum in Test III exceeds
+$2m$, a contradiction. Hence $a+b\le s-2$.
+
+On each side charge every nonterminal run of holes in this prefix
+to the first mark that follows it. By Test I its length is at most
+the number of opposite marks strictly before that following mark.
+Across both sides each pair of opposite marks pays at most once,
+in the order of their offsets. Equal offsets pay nothing. The two
+terminal runs have total length at most $a+b$. Counting the holes gives
+\[
+ 2m\le ab+2(a+b)\le (s-2)^2/4+2(s-2),
+\]
+which yields the lower bound.
+
+For the upper bound mark the same offsets on both sides in
+$[1,H-1]$. Take all triangular offsets
+$1,3,6,10,\ldots$ up to $H-1$. Write $t$ for their
+number. Mark every position outside these two prefixes, except
+that when $h$ is odd leave one hole in the free region of size
+$k-h+1$. This gives $2(H-1-t)+(h-2H)$ holes, hence excess
+$s'=2t+2$. Test I holds because after $i$ marks there are at most $i$
+holes before the next triangular offset or the end of the prefix. For Test II, at the required
+indices $i=s'+q-1>t$ each actual offset is at least $H+i-t-1$.
+Twice this lower bound is at least $h+q-1$. For Test III, at least
+one of $j,r$ is at least $t+1$, giving maximum offset at least $H$,
+so the required interval is empty. Finally
+$t(t+1)/2\le H-1$, so $s'=2t+2\le1+\sqrt{8H-7}$.
+\end{proof}
+

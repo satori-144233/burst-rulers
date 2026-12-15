@@ -1,0 +1,15 @@
+name = "burst"
+version = "0.1.0"
+defaultTargets = ["Stability","Burst", "Witness", "Excess"]
+
+[[lean_lib]]
+name = "Burst"
+
+[[lean_lib]]
+name = "Witness"
+
+[[lean_lib]]
+name = "Excess"
+
+[[lean_lib]]
+name = "Stability"

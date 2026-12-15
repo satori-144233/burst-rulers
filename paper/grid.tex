@@ -1,0 +1,40 @@
+\section{A reflected grid away from the threshold}
+\begin{theorem}
+For $L\ge3k$, $\M\le5k+4\sqrt L+8$. In particular
+$\M=\Theta(k+\sqrt L)$ uniformly.
+\end{theorem}
+\begin{proof}
+Take an integer $b\ge1$, put $c=\lfloor(L-k)/2\rfloor$ and
+$E=\max(2k,2b+k)$. If $E>c$ take all marks. Otherwise include
+\[
+ [0,E],\quad\{jb:0\le jb\le c,\ j\in\mathbb Z\},\quad[c,L-c]
+\]
+and their reflections in $L/2$. The size in either case is at most
+$2E+k+4+\lfloor L/b\rfloor$. Indeed the central interval has at most
+$k+2$ entries and the two grids use at most $2\lfloor c/b\rfloor$
+positive steps. In the full case $L+1\le2E+k$.
+
+The full case follows from the threshold theorem. Henceforth assume $E\le c$.
+For any distance $D$, seek pairs $(x,y)$ and $(L-y,L-x)$, $y=x+D$.
+It suffices that any two interior marks from opposite pairs are
+at least $k$ ranks apart. A burst spans at most $k-1$ ranks.
+If $\min(D,L-D)\le E$, use $x=0$. The only possible interior
+points $D,L-D$ straddle the dense central interval, of span at least
+$k$. The diameter needs only its protected endpoints.
+
+Otherwise, when $D\le c$, take $y$ to be the next grid point at or
+above $D$, capped at $c$. When $D\ge L-c$, take the first reflected
+grid point at or above $D$. In both cases $0\le x<b$, and
+$L-y=L-D-x>E-x\ge x+k$. In the remaining case $c<D<L-c$,
+take $y=L-c$. Now $x\le k$ and $L-y=c\ge2k\ge x+k$.
+In all cases $x+k\le E$. Thus $x$ is separated by at least $k$
+ranks from both $L-y$ and $L-x$. Reflection also separates $y$
+from $L-x$, and $y,L-y$ straddle the central interval. This proves
+the claim. Taking $b=\lceil\sqrt L/2\rceil$ yields the stated bound.
+The lower order follows from the two size inequalities above.
+\end{proof}
+
+For example $L=100000,k=7,b=159$ uses 1285 marks. This is an
+upper bound only. The script \texttt{grid.py} directly tests all
+deletion windows on 14400 smaller triples.
+
